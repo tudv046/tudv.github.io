@@ -1,0 +1,321 @@
+<!-- ======================================== -->
+<!-- PHẦN HTML: Cấu trúc nội dung website cá nhân -->
+<!-- ======================================== -->
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Đỗ Văn Tú | Trang Cá Nhân</title>
+    <!-- Thêm Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <!-- ======================================== -->
+    <!-- PHẦN CSS: Thiết kế giao diện, trình bày đẹp mắt -->
+    <!-- ======================================== -->
+    <style>
+        :root {
+            --primary-color: #2c3e50; /* Xanh đậm */
+            --secondary-color: #3498db; /* Xanh dương */
+            --background-color: #ecf0f1; /* Xám rất nhạt */
+            --text-color: #34495e; /* Xám đậm */
+            --card-bg-color: #ffffff;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            scroll-behavior: smooth;
+        }
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            position: relative;
+        }
+        header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+        }
+        header p {
+            font-size: 1.5rem;
+            margin-top: 10px;
+            color: var(--secondary-color);
+        }
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 50px 20px;
+        }
+        .avatar-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+        .avatar {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 8px solid var(--card-bg-color);
+            box-shadow: 0 10px 20px var(--shadow-color);
+            transition: transform 0.3s ease;
+        }
+        .avatar:hover {
+            transform: translateY(-10px);
+        }
+        section {
+            background-color: var(--card-bg-color);
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 15px var(--shadow-color);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+        }
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary-color);
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            font-size: 2rem;
+            border-bottom: 3px solid var(--secondary-color);
+        }
+        p, li {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        ul li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 12px;
+        }
+        ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+        a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            font-size: 1rem;
+            margin-top: 50px;
+        }
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.8rem;
+            }
+            .avatar {
+                width: 160px;
+                height: 160px;
+            }
+        }
+        #changeSloganBtn {
+            margin-top: 30px;
+            padding: 12px 30px;
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        #changeSloganBtn:hover {
+            background-color: #2980b9; /* Màu xanh đậm hơn khi hover */
+        }
+        #changeSloganBtn:active {
+            transform: scale(0.98);
+        }
+        .project h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        .quote {
+            font-style: italic;
+            text-align: center;
+            padding: 30px;
+            background: var(--background-color);
+            border-left: 5px solid var(--secondary-color);
+            margin: 20px 0;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .contact-item span {
+            margin-right: 15px;
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+        }
+    </style>
+</head>
+<body>
+<!-- ======================================== -->
+<!-- PHẦN HEADER: Tiêu đề website -->
+<!-- ======================================== -->
+<header>
+    <h1>Đỗ Văn Tú</h1>
+    <p>Java Developer</p>
+    <button id="changeSloganBtn">Khám phá thêm</button>
+</header>
+<!-- ======================================== -->
+<!-- PHẦN NỘI DUNG CHÍNH -->
+<!-- ======================================== -->
+<div class="container">
+
+    <div class="avatar-container">
+        <img src="https://www.vietnamworks.com/hrinsider/wp-content/uploads/2023/12/anh-den-ngau-012.jpg" alt="Ảnh đại diện" class="avatar" />
+    </div>
+
+    <section>
+        <h2>🧑‍💻 Giới thiệu</h2>
+        <p>Xin chào! Mình là một Backend Developer, sinh năm 2001. Hiện tại, mình vừa đi làm, vừa theo học tại trường để hoàn thiện kiến thức. Mình có niềm đam mê xây dựng các hệ thống backend vững chắc, hiệu suất cao và có khả năng mở rộng. Mình luôn nỗ lực cân bằng giữa công việc và học tập để tích lũy kinh nghiệm thực tế và không ngừng nâng cao chuyên môn.</p>
+    </section>
+
+    <section>
+        <h2>🎨 Sở thích</h2>
+        <ul>
+            <li>Đọc sách khoa học viễn tưởng</li>
+            <li>Chơi guitar và sáng tác nhạc</li>
+            <li>Du lịch khám phá văn hóa mới</li>
+            <li>Tham gia các cuộc thi lập trình</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>📂 Dự án</h2>
+        <div class="project">
+            <h3>Tích hợp hệ thống IAM (07/2024 - 05/2025)</h3>
+            <p>Tích hợp các ứng dụng nội bộ và bên thứ ba với hệ thống Quản lý Truy cập và Nhận dạng (IAM) sử dụng OAuth2 và JWT. Nâng cao xác thực người dùng và tuân thủ bảo mật.</p>
+        </div>
+        <div class="project">
+            <h3>Phát triển hệ thống gửi tin nhắn (01/2024 - 07/2024)</h3>
+            <p>Phát triển các tính năng quản lý mẫu và tin nhắn, quản lý tham số, hệ thống và người dùng. Quản lý quy trình gửi tin nhắn cho khách hàng qua Zalo.</p>
+        </div>
+        <div class="project">
+            <h3>Backend cho ứng dụng Mobile Banking (01/2023 - 01/2024)</h3>
+            <p>Tham gia phát triển backend cho ứng dụng mobile dành cho doanh nghiệp. Phát triển API quản lý các chức năng phê duyệt và từ chối giao dịch, làm việc với hệ thống Core Banking.</p>
+        </div>
+        <div class="project">
+            <h3>Phát triển và bảo trì API (04/2022 - 01/2023)</h3>
+            <p>Phát triển, bảo trì API cho ứng dụng di động CBWayz và tích hợp với các hệ thống CMS, Internet Banking. Tham gia nâng cấp hệ thống core banking.</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>🚀 Kỹ năng</h2>
+        <ul>
+            <li><b>Ngôn ngữ:</b> Java (OOP, Multithreading, Exception Handling, Java 8+: Lambda, Stream, Optional)</li>
+            <li><b>Frameworks:</b> Spring Boot, Spring MVC, Spring Security, Spring Data JPA, Spring AOP</li>
+            <li><b>Messaging & Middleware:</b> Apache Kafka, Redis (Cache), Microservice</li>
+            <li><b>Search & Indexing:</b> Elasticsearch</li>
+            <li><b>Cơ sở dữ liệu:</b> Oracle, PostgreSQL, Sql Server</li>
+            <li><b>Công cụ:</b> Git, Maven, Postman, Jira, Confluence</li>
+            <li><b>Frontend (cơ bản):</b> Angular, HTML/CSS/JS</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>❝ Trích dẫn ưa thích</h2>
+        <div class="quote">
+            <p>"The best way to predict the future is to create it."</p>
+            <cite>– Peter Drucker</cite>
+        </div>
+    </section>
+
+    <section>
+        <h2>📬 Liên hệ</h2>
+        <div class="contact-item">
+            <span>📞</span>
+            <p>Điện thoại: <a href="tel:0912311624">0912311624</a></p>
+        </div>
+        <div class="contact-item">
+            <span>✉️</span>
+            <p>Email: <a href="mailto:tudv046@gmail.com">tudv046@gmail.com</a></p>
+        </div>
+        <div class="contact-item">
+            <span>📍</span>
+            <p>Địa chỉ: Hà Nội</p>
+        </div>
+    </section>
+
+</div>
+<!-- ======================================== -->
+<!-- PHẦN FOOTER: Chân trang -->
+<!-- ======================================== -->
+<footer>
+    &copy; 2025 Đỗ Văn Tú. Sáng tạo và không ngừng học hỏi.
+</footer>
+<!-- ======================================== -->
+<!-- PHẦN JAVASCRIPT: Thêm tương tác -->
+<!-- ======================================== -->
+<script>
+    // 1. Đổi slogan khi bấm nút
+    const slogan = document.querySelector('header p');
+    const changeSloganBtn = document.getElementById('changeSloganBtn');
+    const slogans = [
+        'Java Developer',
+        'Xây dựng hệ thống vững chắc từ bên trong',
+        'Code for performance and scalability',
+        'Vừa học, vừa làm, không ngừng tiến bộ'
+    ];
+    let sloganIndex = 0;
+    changeSloganBtn.addEventListener('click', () => {
+        sloganIndex = (sloganIndex + 1) % slogans.length;
+        slogan.textContent = slogans[sloganIndex];
+    });
+
+    // 2. Hiệu ứng xuất hiện khi cuộn trang
+    const sections = document.querySelectorAll('section');
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.1
+    });
+    sections.forEach(section => {
+        observer.observe(section);
+    });
+</script>
+</body>
+</html>
