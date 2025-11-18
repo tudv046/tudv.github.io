@@ -37,4 +37,3 @@ Bạn có thể dễ dàng tùy chỉnh trang web này bằng cách chỉnh sử
 - **Giao diện**: Chỉnh sửa các thuộc tính trong khối `<style>` ở phần đầu của tệp để thay đổi màu sắc, font chữ, v.v.
 - **Tương tác**: Chỉnh sửa mã trong khối `<script>` ở cuối tệp để thay đổi các hiệu ứng hoặc chức năng.
 - **Dự án**: Cập nhật các liên kết demo trong phần "Dự án" bằng cách thay thế `href="#"` bằng URL thực tế của bạn.
-
